@@ -1,0 +1,43 @@
+{
+  "summary": "Backend-only testing for PIK2 Residence. 17 pytest cases executed against public URL covering public endpoints, auth (login/logout/me, cookie + Bearer fallback), admin toggle (auth gate + persistence), and seed-state assertions. All 17 passed (100%). Units restored to original seed state at end.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "CORS / cookies", "issue": "samesite=none + secure=true is correct for cross-site, but CORS_ORIGINS env var in backend/.env is set to '*' yet code reads FRONTEND_URL (used correctly). The CORS_ORIGINS key is dead config — recommend removing to avoid future confusion."},
+      {"endpoint": "Auth", "issue": "No brute-force lockout / rate limiting on /api/auth/login (playbook recommends lockout after 5 fails). Not blocking for MVP but flag as security hardening item."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_pik2_backend.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: remove unused CORS_ORIGINS key from backend/.env (only FRONTEND_URL is read).",
+    "Optional hardening: add login rate-limit / lockout per playbook recommendation."
+  ],
+  "critical_code_review_comments": [
+    "server.py uses `@app.on_event('startup'/'shutdown')` which is deprecated in FastAPI; consider migrating to lifespan context manager.",
+    "Single 377-line server.py is fine now but will exceed 700 lines as features grow — plan to split into routers/auth/seed modules.",
+    "verify_password swallows all exceptions returning False — acceptable but log the underlying error for debuggability.",
+    "Mongo _id correctly excluded via projections everywhere (no leakage observed).",
+    "JWT cookie is samesite=none + secure=true and HttpOnly — verified in Set-Cookie header. Good.",
+    "seed_admin correctly upserts password if env-changed (idempotent). Good.",
+    "Bearer token fallback works as documented. Good."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_pik2_backend.py (new)",
+    "/app/test_reports/pytest/pytest_results.xml (new)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "not tested (skipped per request)"},
+  "test_credentials": "admin@pik2residence.com / admin123 (verified working via /api/auth/login)",
+  "seed_data_creation": "None created. After toggle test, units were restored to original seed state (manhattan-suite-8b and atlantis-1br-9c remain the only is_booked=true units). Final guard test confirmed.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Use /app/backend/tests/test_pik2_backend.py as regression suite. Test slugs in seed: manhattan-suite-8a/8b/8c, atlantis-studio-5a, atlantis-1br-7b/9c, manhattan-3br-15a/18b, atlantis-2br-11d, manhattan-penthouse-22a. Originally booked: 8b and 1br-9c. Login response sets HttpOnly+Secure+SameSite=None cookie 'access_token'. Authorization: Bearer <token> works as fallback.",
+  "rca of the issue": "No bugs found. All 10 functional test items in the review request validated successfully."
+}

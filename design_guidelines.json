@@ -1,0 +1,105 @@
+{
+  "theme": {
+    "primary_archetype": "5 (Jewel & Luxury)",
+    "description": "Strictly monochromatic aesthetic (white and charcoal black) with gold as the sole accent color to signal premium positioning. Supports both light and dark modes with a toggle.",
+    "colors": {
+      "light": {
+        "background": "#F5F5F5",
+        "foreground": "#0D0D0D",
+        "primary": "#FFFFFF",
+        "primary_foreground": "#0D0D0D",
+        "surface": "#FFFFFF",
+        "surface_foreground": "#0D0D0D",
+        "accent": "#C9A84C",
+        "accent_foreground": "#FFFFFF",
+        "muted": "#888888",
+        "border": "#E5E5E5"
+      },
+      "dark": {
+        "background": "#0D0D0D",
+        "foreground": "#FFFFFF",
+        "primary": "#0D0D0D",
+        "primary_foreground": "#FFFFFF",
+        "surface": "#1A1A1A",
+        "surface_foreground": "#FFFFFF",
+        "accent": "#C9A84C",
+        "accent_foreground": "#0D0D0D",
+        "muted": "#888888",
+        "border": "#333333"
+      }
+    },
+    "typography": {
+      "heading_font": "Cormorant Garamond, serif",
+      "body_font": "DM Sans, sans-serif",
+      "scales": {
+        "h1": "text-5xl md:text-6xl tracking-tight font-light",
+        "h2": "text-3xl md:text-4xl tracking-tight font-light",
+        "h3": "text-2xl md:text-3xl font-light",
+        "body": "text-base md:text-lg leading-relaxed",
+        "small": "text-sm tracking-widest uppercase"
+      }
+    },
+    "spacing": "Generous negative space, padded sections (py-24 or py-32).",
+    "components": {
+      "navbar": "Sticky floating navbar with logo 'PIK2 Residence' and thin gold underline. Ghost links in small caps. CTA button for WhatsApp.",
+      "hero": "Split full-screen: Text on one side (with gold highlight), B&W luxury apartment photo on the other side with diagonal clip.",
+      "trust_bar": "Full-width charcoal strip with stat counters (gold numerals).",
+      "unit_grid": "Unit cards with B&W to color hover effect. Filter tabs. TERSEDIA/SUDAH DI BOOK badges. Price in gold.",
+      "usp_strip": "3 columns thin-line icons with vertical gold dividers.",
+      "location": "Split section with grayscale Google Maps embed and landmarks.",
+      "testimonials": "Auto-scroll carousel of dark gray cards with gold top border.",
+      "cta_banner": "Luxury image background with dark overlay, gold-filled WhatsApp button.",
+      "footer": "Minimal 3 columns.",
+      "unit_detail_page": "Hero photo gallery, two-column layout, amenities grid in charcoal with gold icons, floor plan, unit specifications."
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1768223933860-6d62bc5b2ff3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwbW9kZXJuJTIwYXJjaGl0ZWN0dXJlJTIwZmFjYWRlfGVufDB8fHx8MTc3NzgxNDQ0OXww&ixlib=rb-4.1.0&q=85",
+        "category": "hero",
+        "description": "Modern building with glass facade for the split hero section (B&W filter applied via CSS)"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1638454795595-0a0abf68614d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBhcGFydG1lbnQlMjBpbnRlcmlvciUyMG1vZGVybnxlbnwwfHx8fDE3Nzc4MTQ0NDl8MA&ixlib=rb-4.1.0&q=85",
+        "category": "unit_card",
+        "description": "Living room filled with furniture for unit listing grid"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1638454668466-e8dbd5462f20?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBhcGFydG1lbnQlMjBpbnRlcmlvciUyMG1vZGVybnxlbnwwfHx8fDE3Nzc4MTQ0NDl8MA&ixlib=rb-4.1.0&q=85",
+        "category": "unit_card",
+        "description": "Bedroom with bed and window for unit listing grid"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1715985160053-d339e8b6eb94?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBhcGFydG1lbnQlMjBpbnRlcmlvciUyMG1vZGVybnxlbnwwfHx8fDE3Nzc4MTQ0NDl8MA&ixlib=rb-4.1.0&q=85",
+        "category": "unit_card",
+        "description": "Kitchen interior for unit listing grid"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1720970228640-ac22842d782a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBhcGFydG1lbnQlMjBpbnRlcmlvciUyMG1vZGVybnxlbnwwfHx8fDE3Nzc4MTQ0NDl8MA&ixlib=rb-4.1.0&q=85",
+        "category": "unit_card",
+        "description": "Room with white ceiling and walls for unit listing grid"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1774175927628-40e82ee8fe13?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBiZWRyb29tJTIwaW50ZXJpb3IlMjBkYXJrfGVufDB8fHx8MTc3NzgxNDQ0OXww&ixlib=rb-4.1.0&q=85",
+        "category": "cta_banner",
+        "description": "Luxurious dark bedroom interior for the CTA banner background"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1769690399055-6cac5380d470?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBiZWRyb29tJTIwaW50ZXJpb3IlMjBkYXJrfGVufDB8fHx8MTc3NzgxNDQ0OXww&ixlib=rb-4.1.0&q=85",
+        "category": "detail_page_gallery",
+        "description": "Elegant bedroom with gold sconce for apartment detail gallery"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Ensure both a global Light/Dark theme toggle is implemented using React context or Tailwind's class strategy (e.g., `<html class='dark'>`).",
+    "Use Lucide-React or Phosphor Icons for the gold thin-line icons in the USP strip and amenities grid.",
+    "B&W to Color hover effect on Unit Cards: Use CSS `filter: grayscale(100%)` transitioning to `filter: grayscale(0%)` on hover.",
+    "Diagonal Clip in Hero: Use CSS `clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);` (adjust as needed to match references).",
+    "Ensure all fonts are loaded from Google Fonts: Cormorant Garamond (or Playfair Display) and DM Sans.",
+    "Testimonials auto-scroll: Consider using `react-fast-marquee` or similar CSS infinite animation.",
+    "Add 'data-testid' to all key interactive elements.",
+    "Implement separate routes for '/' (Landing Page) and '/unit/:id' (Apartment Detail Page) using React Router."
+  ]
+}
